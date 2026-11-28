@@ -1,0 +1,11 @@
+services:
+  kuralcivic:
+    build: .
+    ports:
+      - "3002:3000"
+    environment:
+      - PORT=3000
+      # Optional — the app boots and works fully without these (UI shows "key not set").
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    restart: unless-stopped
